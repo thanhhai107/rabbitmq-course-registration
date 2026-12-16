@@ -1,0 +1,16 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4.2-alpine
+    hostname: course-rabbitmq
+    ports:
+      - "127.0.0.1:${COURSE_AMQP_PORT:-5672}:5672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 3s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  rabbitmq-data:
